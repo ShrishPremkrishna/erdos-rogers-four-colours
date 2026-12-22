@@ -1,0 +1,14 @@
+@FourColours.four_colours : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (colour : Sym2 V → Fin (4 : ℕ)),
+  (∀ (x y z : V),
+      G.Adj x y → G.Adj y z → G.Adj x z → ¬(colour s(x, y) = colour s(y, z) ∧ colour s(y, z) = colour s(x, z))) →
+    ∃ (S : Finset V),
+      ↑(Fintype.card V) ^ (1 / 3 : ℝ) / (6 : ℝ) ≤ ↑S.card ∧ (SimpleGraph.induce (↑S) G).CliqueFree (5 : ℕ)
+def FourColours.Statement : Prop :=
+∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) (colour : Sym2 V → Fin (4 : ℕ)),
+  (∀ (x y z : V),
+      G.Adj x y → G.Adj y z → G.Adj x z → ¬(colour s(x, y) = colour s(y, z) ∧ colour s(y, z) = colour s(x, z))) →
+    ∃ (S : Finset V),
+      ↑(Fintype.card V) ^ (1 / 3 : ℝ) / (6 : ℝ) ≤ ↑S.card ∧ (SimpleGraph.induce (↑S) G).CliqueFree (5 : ℕ)
+FourColours.statement : FourColours.Statement
+'FourColours.four_colours' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourColours.statement' depends on axioms: [propext, Classical.choice, Quot.sound]

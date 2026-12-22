@@ -1,0 +1,15 @@
+name = "FourColours"
+version = "1.0.0"
+defaultTargets = ["FourColours"]
+
+[leanOptions]
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "FourColours"
